@@ -1,0 +1,119 @@
+.priceTargets {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+.priceTargets .targetHeader h3 {
+  font-size: 16px;
+}
+.targetQuote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 14px 0;
+}
+.targetQuote strong {
+  display: block;
+  font-size: 23px;
+  letter-spacing: -0.04em;
+  margin-top: 2px;
+  font-weight: 660;
+}
+.potential {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 610;
+  background: var(--subtle);
+}
+.potential.up {
+  background: var(--greenBg);
+}
+.potential.down {
+  background: var(--redBg);
+}
+.targetGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.targetGrid > div {
+  text-align: center;
+  border-radius: 10px;
+  padding: 12px 4px;
+  border: 1px solid var(--line);
+  background: var(--subtle);
+  overflow-wrap: anywhere;
+}
+.targetGrid > div:nth-child(2) {
+  background: var(--tint);
+  border-color: color-mix(in srgb, var(--blue) 30%, var(--line));
+}
+.targetGrid > div:nth-child(2) small {
+  color: var(--blue);
+  font-weight: 590;
+}
+.targetGrid b {
+  display: block;
+  font-size: clamp(14px, 4.2cqw, 20px);
+  font-weight: 640;
+  letter-spacing: -0.035em;
+  margin: 5px 0;
+}
+.targetGrid span {
+  font-weight: 580;
+  font-size: 12px;
+  color: var(--muted);
+}
+.targetSource {
+  display: block;
+  margin-top: 12px;
+  line-height: 1.55;
+  font-size: 11px;
+}
+.analystBody .priceTargets {
+  padding: 16px 0;
+  margin-top: 16px;
+  border-block: 1px solid var(--line);
+}
+.priceTargets .state {
+  padding: 16px;
+  font-size: 13px;
+}
+.analysts:has(.priceTargets) {
+  width: min(490px, 94vw);
+  margin: 4vh auto;
+  max-height: 92dvh;
+}
+@container (max-width:350px) {
+  .targetGrid {
+    gap: 5px;
+  }
+  .targetGrid span,
+  .targetGrid small {
+    font-size: 11px;
+  }
+  .targetQuote {
+    gap: 7px 10px;
+  }
+  .potential {
+    font-size: 11px;
+    padding: 5px 6px;
+  }
+}
+@media (max-width: 640px) {
+  .details .tabs {
+    gap: 12px;
+    padding-inline: 12px;
+  }
+  .details .tabs button {
+    font-size: clamp(10px, 2.85vw, 12px);
+  }
+  .analysts .analystBody {
+    padding: 17px;
+  }
+}

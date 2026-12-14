@@ -1,0 +1,30 @@
+name: Stockie-PY 2.0
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '11.25.0'
+      - run: python -m pip install -r apps/api/requirements.lock
+      - run: python -m unittest discover -s apps/api
+      - run: python apps/api/main.py
+      - run: pnpm install --frozen-lockfile
+        working-directory: apps/web
+      - run: pnpm run schema
+        working-directory: apps/web
+      - run: git diff --exit-code -- apps/api/openapi.json apps/web/api.d.ts
+      - run: pnpm run build
+        working-directory: apps/web
+      - run: pnpm run types
+        working-directory: apps/web

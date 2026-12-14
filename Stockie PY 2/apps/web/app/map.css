@@ -1,0 +1,267 @@
+.mapControls,
+.mapActions,
+.mapTools,
+.mapSwitch,
+.breadth,
+.mapLegend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mapPanel {
+  padding: 16px;
+}
+.mapPanel .indexSearch {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+.mapActions,
+.mapControls {
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.mapActions {
+  margin: 12px 0 0;
+}
+.mapTools button,
+.mapSwitch button {
+  padding: 8px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  color: var(--dim);
+  background: var(--subtle);
+}
+.mapTools button[aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--blue);
+}
+.mapSwitch {
+  background: var(--subtle);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  gap: 3px;
+  padding: 3px;
+}
+.mapSwitch button[aria-pressed="true"] {
+  background: var(--blue);
+  color: white;
+  box-shadow: 0 1px 4px #0002;
+}
+.mapPanel .indexStatus {
+  margin: 0 2px;
+}
+.breadth {
+  padding: 12px 1px 13px;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  gap: 7px 14px;
+}
+.mapLegend {
+  margin-left: auto;
+  gap: 1px;
+  font-size: 11px;
+  color: var(--dim);
+  flex-wrap: nowrap;
+}
+.mapLegend span {
+  margin-inline: 5px;
+}
+.mapLegend i {
+  width: 19px;
+  height: 13px;
+}
+.mapLegend i:first-of-type {
+  border-radius: 3px 0 0 3px;
+}
+.mapLegend i:last-of-type {
+  border-radius: 0 3px 3px 0;
+}
+.capMap {
+  scroll-margin-top: 12px;
+  display: flex;
+  gap: 4px;
+  background: #111b2b;
+  border-radius: 9px;
+  overflow: hidden;
+  padding: 0 5px 5px;
+}
+.capMap > div {
+  flex: none;
+}
+.capMap h3 {
+  height: 26px;
+  letter-spacing: 0;
+}
+.capMap h3 button {
+  width: 100%;
+  height: 100%;
+  padding: 0 4px;
+  min-width: 0;
+  gap: 5px;
+  font-weight: 600;
+  font-size: 12px;
+  color: #f2f5fc;
+  justify-content: flex-start;
+}
+.capMap h3 span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.capMap h3 svg {
+  color: #94a7c1;
+}
+.capMap h3 button:hover,
+.capMap h3 button:focus-visible {
+  background: #30435e;
+  outline-offset: -2px;
+}
+.capMap h3 small {
+  font-size: 11px;
+  margin-left: auto;
+}
+.capMap .mapTiles {
+  position: relative;
+}
+.mapTiles button {
+  position: relative;
+  color: #fff;
+  min-width: 0;
+  gap: 2px;
+  flex-direction: column;
+  overflow: hidden;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.capMap .mapTiles button {
+  position: absolute;
+  box-shadow: inset 0 0 0 0.55px #111b2b;
+  gap: 1px;
+}
+.capMap .mapTiles b {
+  font-weight: 690;
+  letter-spacing: -0.03em;
+}
+.capMap .mapTiles small {
+  font-size: 12px;
+  color: #fff;
+  font-weight: 530;
+  text-shadow: 0 1px 3px #0004;
+  margin-top: 6px;
+}
+.mapTiles button:hover,
+.mapTiles button:focus-visible {
+  outline: 2px solid #ffdc87;
+  outline-offset: -1px;
+  z-index: 2;
+  filter: brightness(1.12);
+}
+.capTip {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  background: #10192cf7;
+  border: 1px solid #ffffff3b;
+  box-shadow: 0 6px 28px #05091442;
+  color: #dce6f9;
+  border-radius: 9px;
+  padding: 12px 15px;
+  line-height: 1.6;
+  font-size: 12px;
+  white-space: pre-wrap;
+  max-width: min(285px, 94vw);
+}
+.capTip::first-line {
+  font-weight: 720;
+  font-size: 16px;
+  color: white;
+}
+.mapPanel p {
+  margin: 12px 0 0;
+}
+.equalMap h3 {
+  font-size: 14px;
+  margin: 20px 0 8px;
+}
+.equalMap h3 small {
+  color: var(--muted);
+}
+.equalMap h3 span {
+  margin-left: auto;
+}
+.equalMap .mapTiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+  gap: 4px;
+}
+.equalMap .mapTiles button {
+  height: 50px;
+  font-size: 11px;
+  border-radius: 6px;
+}
+.mapRanks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.ranking button {
+  width: 100%;
+  border-top: 1px solid var(--line);
+  padding: 11px 0;
+  font-size: 13px;
+}
+.ranking h2 {
+  margin-bottom: 12px;
+}
+.ranking button:hover {
+  color: var(--blue);
+}
+
+@media (max-width: 800px) {
+  .mapPanel .indexSearch {
+    flex-basis: 100%;
+  }
+  .mapLegend {
+    margin: 2px 0 0;
+  }
+  .mapPanel {
+    padding: 12px;
+  }
+  .mapRanks {
+    grid-template-columns: 1fr;
+  }
+  .mapTools {
+    gap: 4px;
+  }
+  .mapTools button {
+    font-size: 11px;
+    padding: 8px;
+  }
+  .mapSwitch {
+    width: 100%;
+  }
+  .mapSwitch button {
+    flex: 1;
+  }
+  .mapActions {
+    margin-top: 9px;
+  }
+  .breadth {
+    font-size: 12px;
+    gap: 7px 10px;
+  }
+  .mapLegend i {
+    flex: 1;
+  }
+  .mapLegend {
+    width: 100%;
+  }
+  .mapPanel .indexStatus {
+    font-size: 11px;
+    gap: 7px;
+  }
+}

@@ -1,0 +1,64 @@
+.cases {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 22px 0;
+}
+.cases > div {
+  padding: 17px;
+  border-radius: 12px;
+  background: var(--subtle);
+}
+.cases a,
+.briefFact {
+  display: flex;
+  gap: 9px;
+  line-height: 1.55;
+  font-size: 13px;
+}
+.cases a {
+  justify-content: space-between;
+  margin: 14px 0 5px;
+}
+.cases a svg {
+  color: var(--muted);
+}
+.cases a:hover,
+.briefFact a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+.briefFact {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  flex-wrap: wrap;
+}
+.briefFact b {
+  min-width: 148px;
+}
+.briefFact span {
+  color: var(--dim);
+}
+.briefForm {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.briefForm input {
+  width: 118px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px;
+}
+@media (max-width: 620px) {
+  .cases {
+    grid-template-columns: 1fr;
+  }
+  .briefFact {
+    flex-direction: column;
+  }
+  .briefForm input {
+    width: 94px;
+  }
+}

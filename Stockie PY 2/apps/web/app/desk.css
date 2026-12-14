@@ -1,0 +1,489 @@
+.head {
+  gap: 12px;
+}
+.head .brand {
+  margin-right: 8px;
+}
+.head nav {
+  gap: clamp(12px, 1.55vw, 24px);
+}
+.head .search {
+  max-width: 240px;
+}
+.deskNav {
+  display: flex;
+  gap: 6px;
+  padding: 7px;
+  margin: 22px 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: auto;
+}
+.deskNav button {
+  flex: 1;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--dim);
+  padding: 11px;
+  border-radius: 9px;
+}
+.deskNav button[aria-pressed="true"],
+.deskNav button:hover {
+  color: var(--blue);
+  background: var(--tint);
+}
+.labTitle {
+  margin: 24px 0 20px;
+  flex-wrap: wrap;
+}
+.labTitle h1 {
+  font-size: 28px;
+}
+.labTitle p {
+  margin: 4px 0 0;
+}
+.labTitle .ranges {
+  padding: 4px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  flex: none;
+}
+.loadLine {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 12px 0;
+  font-size: 12px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.loadLine .spinner {
+  width: 14px;
+  height: 14px;
+}
+.screenLayout {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.filterBox,
+.screenList,
+.dashboardScore,
+.labBlock {
+  padding: 22px;
+}
+.filterBox label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--dim);
+  gap: 6px;
+  margin: 18px 0;
+}
+.filterBox label:has(input[type="checkbox"]) {
+  justify-content: flex-start;
+  cursor: pointer;
+}
+.filterBox input[type="checkbox"] {
+  accent-color: var(--blue);
+}
+.filterBox input[type="number"],
+.screenList select,
+.labBlock input,
+.labBlock select,
+.labTitle select {
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--subtle);
+  color: var(--ink);
+  font: inherit;
+  min-width: 0;
+  font-size: 13px;
+}
+.filterBox input[type="number"] {
+  width: 79px;
+}
+.screenRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) 1fr repeat(5, 1fr);
+  gap: 6px;
+  align-items: center;
+  text-align: right;
+  font-size: 13px;
+  min-height: 58px;
+  border-bottom: 1px solid var(--line);
+}
+.screenRow > :first-child {
+  text-align: left;
+}
+.screenRow span small {
+  display: none;
+}
+.screenRow .scoreBtn {
+  justify-self: end;
+}
+.screenRow .flex button:hover {
+  color: var(--blue);
+}
+.headings {
+  font-size: 12px;
+  color: var(--muted);
+  min-height: 48px;
+  margin-top: 7px;
+}
+.score {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blue);
+  background: var(--tint);
+  border-radius: 7px;
+  font-size: 14px;
+  min-width: 48px;
+  padding: 6px;
+  font-weight: 680;
+}
+.expanded {
+  padding: 18px;
+  background: var(--subtle);
+  border-radius: 10px;
+}
+.breakdown {
+  margin-top: 16px;
+}
+.factor {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr 42px;
+  gap: 5px 12px;
+  align-items: center;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  font-size: 13px;
+}
+.factor small {
+  display: block;
+  line-height: 1.55;
+}
+.factor > small {
+  grid-column: 1/-1;
+}
+.bar {
+  height: 7px;
+  overflow: hidden;
+  background: var(--line);
+  border-radius: 5px;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+  border-radius: 5px;
+}
+.breakdown p,
+.filterBox p,
+.screenList p,
+.labBlock p {
+  font-size: 12px;
+  color: var(--muted);
+}
+.primaryBtn {
+  background: var(--blue);
+  color: var(--card);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+.primaryBtn:hover {
+  filter: brightness(0.94);
+}
+@media (max-width: 1200px) and (min-width: 871px) {
+  .head nav button svg,
+  .head .search kbd,
+  .head .account svg {
+    display: none;
+  }
+  .head .search {
+    width: auto;
+    min-width: 36px;
+  }
+  .head .search span {
+    white-space: nowrap;
+  }
+  .head .account {
+    padding-left: 9px;
+  }
+  .head nav button {
+    font-size: 13px;
+  }
+  .head .brand {
+    margin: 0;
+  }
+  .head nav {
+    gap: 12px;
+  }
+}
+@media (max-width: 1010px) and (min-width: 871px) {
+  .head .search span {
+    display: none;
+  }
+  .head .search {
+    padding: 0;
+    justify-content: center;
+  }
+  .head {
+    gap: 6px;
+  }
+  .head .brand {
+    font-size: 19px;
+  }
+}
+@media (max-width: 1060px) {
+  .screenLayout {
+    grid-template-columns: 1fr;
+  }
+  .filterBox {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+  }
+  .filterBox > .spread {
+    width: 100%;
+  }
+  .filterBox label,
+  .filterBox p {
+    margin: 0;
+  }
+}
+@media (max-width: 870px) {
+  .head nav {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .head nav button {
+    font-size: 12px;
+  }
+  .head .search {
+    width: clamp(36px, 28vw, 200px);
+  }
+  .head .search kbd {
+    display: none;
+  }
+  .deskNav {
+    gap: 3px;
+  }
+  .deskNav button {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 690px) {
+  .head nav button svg {
+    display: none;
+  }
+  .head .search {
+    width: 32px;
+  }
+  .head {
+    gap: 5px;
+  }
+  .head nav button {
+    font-size: 11px;
+  }
+  .head .brand {
+    font-size: 20px;
+  }
+  .head .account {
+    padding-left: 6px;
+  }
+  .deskNav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 12px 0;
+    padding: 5px;
+  }
+  .deskNav button {
+    font-size: 11px;
+    padding: 9px 2px;
+  }
+  .deskNav button svg {
+    width: 14px;
+  }
+  .deskNav button:last-child {
+    grid-column: span 2;
+  }
+  .labTitle {
+    margin: 15px 0;
+  }
+  .labTitle h1 {
+    font-size: 23px;
+  }
+  .filterBox,
+  .screenList,
+  .dashboardScore,
+  .labBlock {
+    padding: 15px;
+  }
+  .filterBox {
+    gap: 9px;
+    width: 100%;
+  }
+  .filterBox label {
+    font-size: 12px;
+    flex: 1 0 45%;
+    flex-wrap: wrap;
+  }
+  .filterBox label:has(input[type="checkbox"]) {
+    flex-basis: auto;
+  }
+  .filterBox input[type="number"] {
+    width: 100%;
+  }
+  .screenRow {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px 2px;
+    padding: 12px 0;
+    text-align: left;
+    font-size: 12px;
+  }
+  .screenRow .flex {
+    grid-column: span 2;
+  }
+  .screenRow span small {
+    display: block;
+    font-size: 10px;
+    margin-bottom: 4px;
+  }
+  .headings {
+    display: none;
+  }
+  .screenList select {
+    font-size: 11px;
+  }
+  .factor {
+    grid-template-columns: 2fr 1fr 30px;
+    gap: 5px;
+  }
+}
+.indexSearch,
+.indexSearch label,
+.screenPages,
+.indexStatus span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.indexSearch,
+.screenPages {
+  flex-wrap: wrap;
+  margin: 0 0 15px;
+}
+.indexSearch label,
+.indexSearch select {
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--subtle);
+  padding: 10px 12px;
+  font-size: 13px;
+  min-width: 0;
+}
+.indexSearch label {
+  flex: 1 1 200px;
+}
+.indexSearch svg {
+  color: var(--muted);
+  flex: none;
+}
+.indexSearch input[type="search"] {
+  background: none;
+  border: none;
+  font: inherit;
+  padding: 0;
+  color: inherit;
+  width: 100%;
+  min-width: 0;
+}
+.indexSearch select {
+  flex: 0 1 230px;
+}
+.screenPages {
+  margin: 14px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.screenPages span {
+  margin-right: auto;
+}
+.screenPages button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.screenPages select {
+  padding: 6px;
+}
+.screenList {
+  scroll-margin-top: 80px;
+}
+.indexStatus span {
+  gap: 6px;
+}
+@media (max-width: 630px) {
+  .indexSearch select {
+    flex: 1 1 200px;
+  }
+  .screenPages {
+    gap: 6px;
+  }
+  .screenPages .link {
+    font-size: 12px;
+  }
+  .screenPages span {
+    width: 100%;
+  }
+  .screenList h2 {
+    font-size: 16px;
+  }
+}
+.screenRow .flex {
+  min-width: 0;
+}
+.screenCompany {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  text-align: left;
+}
+.screenCompany small {
+  font-size: 11px;
+  line-height: 1.35;
+  font-weight: 450;
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+@media (max-width: 690px) {
+  .labTitle .ranges button {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+  .labTitle .ranges {
+    width: 100%;
+  }
+  .labTitle .ranges button {
+    flex: 1;
+  }
+  .marketDates {
+    display: block;
+  }
+  .marketDates em {
+    display: none;
+  }
+}

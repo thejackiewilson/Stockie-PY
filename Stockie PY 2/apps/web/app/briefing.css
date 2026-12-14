@@ -1,0 +1,101 @@
+.briefStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.briefStats > div {
+  padding: 17px 22px;
+}
+.briefStats strong {
+  display: block;
+  font-size: 25px;
+  margin-top: 6px;
+}
+.briefStats > div:first-child strong {
+  color: var(--green);
+}
+.briefStats > div:nth-child(2) strong {
+  color: var(--red);
+}
+.dailyRow {
+  display: grid;
+  grid-template-columns: minmax(96px, 1fr) 1fr 2.8fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.dailyRow > button:first-child {
+  justify-content: start;
+}
+.dailyRow small,
+.alertItem small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.soon {
+  width: 100%;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.alertForm label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 15px 0;
+  font-size: 13px;
+}
+.alertForm input {
+  accent-color: var(--blue);
+}
+.alertForm input[type="number"] {
+  margin-left: auto;
+  width: 72px;
+}
+.alertItem {
+  display: block;
+  line-height: 1.5;
+  font-size: 13px;
+  text-align: left;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  padding: 13px 0;
+  font-weight: 460;
+}
+.alertItem b {
+  color: var(--blue);
+}
+.alertItem:hover {
+  background: var(--subtle);
+}
+.inbox {
+  position: relative;
+}
+.inbox i {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+@media (max-width: 640px) {
+  .briefStats {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .briefStats > div {
+    padding: 12px;
+  }
+  .dailyRow {
+    grid-template-columns: 1fr auto;
+  }
+  .dailyRow > div:nth-child(2) {
+    text-align: right;
+  }
+}

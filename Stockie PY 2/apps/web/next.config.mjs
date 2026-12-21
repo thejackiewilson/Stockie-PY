@@ -5,7 +5,7 @@ export default {
     return [
       {
         source: "/api/v2/:path*",
-        destination: "http://127.0.0.1:8765/api/v2/:path*",
+        destination: `${process.env.STOCKIE_API_URL || "http://127.0.0.1:8765"}/api/v2/:path*`,
       },
       { source: "/research/:symbol", destination: "/" },
       { source: "/watchlist", destination: "/" },

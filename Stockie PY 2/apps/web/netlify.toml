@@ -1,0 +1,3 @@
+# Build on Git pushes, even when Netlify detects no base-directory changes.
+[build]
+  ignore = "false"

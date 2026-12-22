@@ -88,6 +88,33 @@ class IndexTests(IsolatedAsyncioTestCase):
             self.assertFalse(latest.refreshing)
             self.assertEqual(unavailable.await_count, 2)
 
+    async def test_sec_growth_refresh_does_not_depend_on_yahoo(self):
+        with (
+            patch.object(sp, "persist"),
+            patch.object(sp.sec_revenue, "growth", AsyncMock(return_value=12.5)),
+        ):
+            self.index.limited = True
+            await self.index.refresh_sec_growth([self.member])
+        entry = self.index.entry(self.member)
+        self.assertIsNotNone(entry.sec_updated)
+        profile = self.index.profile_value(self.member, entry)
+        self.assertEqual(profile.growth, 12.5)
+        self.assertEqual(profile.coverage, 20)
+        self.assertIsNone(profile.rsi)
+        self.assertIsNone(profile.score)
+
+    async def test_sec_growth_overlays_existing_profile(self):
+        _, _, parts = sp.research.grade("Above", "Above", 0, 0, 0, None, None, None)
+        profile = sp.research.Profile.model_construct(
+            symbol=self.member.symbol, growth=None, score=None, coverage=25, parts=parts
+        )
+        entry = sp.Entry(issuer=self.member.issuer, updated=datetime.now(UTC), profile=profile,
+                         sec_growth=20, sec_updated=datetime.now(UTC))
+        combined = self.index.profile_value(self.member, entry)
+        self.assertEqual(combined.growth, 20)
+        self.assertEqual(combined.coverage, 45)
+        self.assertIsNone(combined.score)
+
     def test_company_and_class_sizes(self):
         data = {
             "currency": "USD",
@@ -128,3 +155,4 @@ class IndexTests(IsolatedAsyncioTestCase):
         self.assertIsNone(
             sp.research.capitalization({"currency": "EUR", "marketCap": 100}).company
         )
+

@@ -266,6 +266,13 @@ export function Screener({ symbols, open, toggle, go }: Desk) {
   const candidates = indexMode
     ? index.members.filter((m) => includesCompany(m, selection))
     : Object.values(request.data);
+  const availableProfiles = Object.values(indexMode ? index.data : request.data).filter(
+    (profile): profile is Profile => !!profile,
+  );
+  const scoredProfiles = availableProfiles.filter((profile) => profile.score != null).length;
+  const incompleteProfiles = availableProfiles.some((profile) =>
+    profile.upside == null || profile.surprise == null || profile.growth == null || profile.upcoming == null,
+  );
   const filtered = Object.values(filter).some(Boolean);
   const rows = candidates
     .map((m) => ({
@@ -409,6 +416,12 @@ export function Screener({ symbols, open, toggle, go }: Desk) {
             />
           )}
           {indexMode ? index.status : <Progress {...request} />}
+          {availableProfiles.length > 0 && incompleteProfiles && (
+            <p role="status">
+              Some analyst, earnings, or growth data is unavailable from the data provider.
+              Missing values are shown as —. Scores are available for {scoredProfiles} of {availableProfiles.length} loaded stocks.
+            </p>
+          )}
 
           <div className="spread">
             <h2>
@@ -535,3 +548,4 @@ export function Screener({ symbols, open, toggle, go }: Desk) {
     </>
   );
 }
+

@@ -54,7 +54,7 @@ export function useIndex<K extends keyof Data>(view: K, enabled = true) {
       <span
         title={"Constituent list checked " + day(value.checked.slice(0, 10))}
       >
-        {count} / {members.length} loaded
+        {count} / {members.length} {view === "profile" ? "profiles" : "stocks"} loaded
       </span>
       {value.oldest && (
         <span>
@@ -149,3 +149,4 @@ export function IndexSearch({
     </div>
   );
 }
+

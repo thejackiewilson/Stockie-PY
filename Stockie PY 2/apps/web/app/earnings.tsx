@@ -500,7 +500,7 @@ export function Earnings({ current, symbols, open, toggle }: Props) {
             <Status error={error} retry={retry} />
               {error && (
               <div>
-              <p className="coverage">Stockie's calendar is unavailable. ATLAS shows up to 15 confirmed US earnings this week; Stockie's filters do not apply.</p>
+              <p className="coverage">Stockie's calendar is unavailable. ATLAS shows up to 15 confirmed US earnings from the current week, regardless of the selected date or filters.</p>
               <iframe src="https://www.atlas-stocks.com/embed/earnings/week?market=US&amp;lang=en&amp;theme=dark&amp;rows=15" width="100%" height="1065" loading="lazy" title="Earnings calendar by ATLAS" style={{ border: 0, maxWidth: 640 }}>
               <a href="https://www.atlas-stocks.com/calendar/earnings">Earnings calendar by ATLAS</a>
               </iframe>

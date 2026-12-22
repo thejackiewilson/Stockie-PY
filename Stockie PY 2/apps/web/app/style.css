@@ -316,6 +316,18 @@ kbd {
   width: 100%;
   justify-content: flex-start;
 }
+.account-panel {
+  width: min(310px, calc(100vw - 24px));
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.account-panel form { display: grid; gap: 12px; margin-top: 14px; }
+.account-panel label { display: grid; gap: 5px; font-size: 13px; }
+.account-panel input {
+  width: 100%; padding: 9px; border: 1px solid var(--line);
+  border-radius: 6px; background: var(--card); color: var(--text);
+}
+.account-panel button:disabled { opacity: .55; cursor: not-allowed; }
 .card {
   background: var(--card);
   border-radius: 16px;

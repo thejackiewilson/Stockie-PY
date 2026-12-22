@@ -50,6 +50,9 @@ import { Heatmap } from "./heatmap";
 import { ResearchBrief } from "./brief";
 import { Portfolio } from "./portfolio";
 import { Briefing, useAlerts } from "./briefing";
+import { Account } from "./account";
+import { getUser, handleAuthCallback, onAuthChange } from "@netlify/identity";
+import type { User } from "@netlify/identity";
 
 const nav = ["Dashboard", "Watchlist", "Market News", "Earnings", "Explore"];
 const icons = [LayoutDashboard, Star, Newspaper, CalendarDays, Compass];
@@ -372,6 +375,13 @@ export default function Home() {
     [finder, find] = useState("");
   const [symbols, watch] = useState<string[]>(initial),
     [recent, history] = useState<Recent[]>([]);
+  const [user, setUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [syncBusy, setSyncBusy] = useState(false);
+  const [recovery, setRecovery] = useState(false);
+  const currentUser = useRef<string | null>(null);
+  const busyRef = useRef(false);
+  const mutationVersion = useRef(0);
   const [notice, notify] = useState("");
   const data = useData<Data>(
     ready && view === 0 ? analysis(symbol, period) : "",
@@ -406,6 +416,68 @@ export default function Home() {
     };
   }, []);
   useEffect(() => {
+    const id = user?.id;
+    if (!id || !authReady) return;
+    let active = true;
+    async function refresh() {
+      if (document.visibilityState !== "visible" || busyRef.current) return;
+      const version = mutationVersion.current;
+      try {
+        const response = await fetch("/api/account/watchlist", { cache: "no-store" });
+        if (!response.ok) return;
+        const data = await response.json();
+        if (active && currentUser.current === id && !busyRef.current && mutationVersion.current === version) watch(data.symbols);
+      } catch { /* Keep the last saved list and retry on the next refresh. */ }
+    }
+    window.addEventListener("focus", refresh);
+    const timer = window.setInterval(refresh, 30000);
+    return () => { active = false; window.removeEventListener("focus", refresh); window.clearInterval(timer); };
+  }, [user?.id, authReady]);
+  useEffect(() => {
+    let active = true;
+    async function setSession(next: User | null) {
+      if (!active) return;
+      const id = next?.id ?? null;
+      if (currentUser.current === id && authReady) return;
+      currentUser.current = id;
+      setUser(next);
+      setAuthReady(false);
+      if (!id) {
+        watch(read("watch", initial, true));
+        setAuthReady(true);
+        return;
+      }
+      watch([]);
+      try {
+        const response = await fetch("/api/account/watchlist", { cache: "no-store" });
+        if (!response.ok) throw new Error();
+        const data = await response.json();
+        if (active && currentUser.current === id) {
+          watch(data.symbols);
+          setAuthReady(true);
+        }
+      } catch {
+        if (active && currentUser.current === id) notify("Could not load your account watchlist. Refresh to retry.");
+      }
+    }
+    const unsubscribe = onAuthChange((event, next) => {
+      if (event === "recovery") setRecovery(true);
+      if (event === "login" || event === "logout" || event === "recovery") void setSession(next);
+    });
+    async function initialize() {
+      try {
+        const result = await handleAuthCallback();
+        if (result?.type === "recovery") setRecovery(true);
+        await setSession(result?.user ?? await getUser());
+      } catch {
+        notify("Unable to complete the account link. Please sign in again.");
+        await setSession(null);
+      }
+    }
+    void initialize();
+    return () => { active = false; unsubscribe(); };
+  }, []);
+  useEffect(() => {
     if (!a) return;
     const list = [
       { symbol: a.symbol, period: a.period, trend: a.indicators.momentum },
@@ -435,7 +507,31 @@ export default function Home() {
     if (view !== route.view || symbol !== s) window.scrollTo(0, 0);
   }
   const open: OpenStock = (s, p = period) => go(0, s, p);
-  function toggle(s: string, onlyAdd = false) {
+  async function accountChange(action: "add" | "remove", changes: string[]) {
+    if (!authReady || busyRef.current) return false;
+    busyRef.current = true;
+    mutationVersion.current++;
+    setSyncBusy(true);
+    const id = currentUser.current;
+    try {
+      const response = await fetch("/api/account/watchlist", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action, symbols: changes }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not save watchlist.");
+      if (currentUser.current === id) watch(data.symbols);
+      return true;
+    } catch (e) {
+      notify(e instanceof Error ? e.message : "Could not save watchlist.");
+      return false;
+    } finally {
+      busyRef.current = false;
+      mutationVersion.current++;
+      setSyncBusy(false);
+    }
+  }
+  async function toggle(s: string, onlyAdd = false) {
     find("");
     if (onlyAdd && symbols.includes(s)) {
       notify(s + " is already on your watchlist");
@@ -448,8 +544,13 @@ export default function Home() {
       notify("Your watchlist holds up to 30 symbols.");
       return;
     }
-    watch(list);
-    save("watch", list, true);
+    if (user) {
+      if (!await accountChange(list.includes(s) ? "add" : "remove", [s])) return;
+    } else {
+      if (!authReady) return;
+      watch(list);
+      save("watch", list, true);
+    }
     notify(
       s +
         (list.includes(s) ? " added to" : " removed from") +
@@ -529,6 +630,11 @@ export default function Home() {
             <Bell size={19} />
             {alerts.unread > 0 && <i />}
           </button>
+          <Account user={user} recovery={recovery} onRecoveryDone={() => setRecovery(false)} busy={syncBusy || !authReady} onImport={() => {
+            void accountChange("add", read("watch", [], true)).then((ok) => {
+              if (ok) notify("Browser watchlist added to your account.");
+            });
+          }} />
         </div>
       </header>
       <main className="wrap">

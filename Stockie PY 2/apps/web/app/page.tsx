@@ -11,11 +11,9 @@ import {
   Plus,
   X,
   ArrowRight,
-  Clock3,
   ArrowUpRight,
   ArrowDownRight,
   Trash2,
-  ChevronDown,
   ChartNoAxesColumnIncreasing,
   Compass,
   Bell,
@@ -371,8 +369,7 @@ export default function Home() {
     [ready, mount] = useState(false);
   const { view, symbol, period } = route;
   const [dark, theme] = useState(false),
-    [finder, find] = useState(""),
-    [menu, showMenu] = useState(false);
+    [finder, find] = useState("");
   const [symbols, watch] = useState<string[]>(initial),
     [recent, history] = useState<Recent[]>([]);
   const [notice, notify] = useState("");
@@ -395,7 +392,6 @@ export default function Home() {
         e.preventDefault();
         find("search");
       }
-      if (e.key === "Escape") showMenu(false);
     }
     pop();
     mount(true);
@@ -428,7 +424,6 @@ export default function Home() {
   }, [notice]);
   function go(view: number, s = symbol, p = period) {
     find("");
-    showMenu(false);
     const path =
       view === 0 ? "/research/" + encodeURIComponent(s) : paths[view];
     window.history.pushState(
@@ -534,40 +529,6 @@ export default function Home() {
             <Bell size={19} />
             {alerts.unread > 0 && <i />}
           </button>
-          <div
-            className="account"
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget)) showMenu(false);
-            }}
-          >
-            <button
-              title="Workspace"
-              onClick={() => showMenu(!menu)}
-              aria-expanded={menu}
-            >
-              <b>JW</b>
-              <ChevronDown size={14} />
-            </button>
-            {menu && (
-              <div className="popover">
-                <strong>Personal workspace</strong>
-                <small>Stockie-PY 2.6</small>
-                <button
-                  onClick={() => {
-                    showMenu(false);
-                    find("search");
-                  }}
-                >
-                  <Clock3 size={15} />
-                  Search history
-                </button>
-                <button onClick={() => go(1)}>
-                  <Star size={15} />
-                  Manage watchlist
-                </button>
-              </div>
-            )}
-          </div>
         </div>
       </header>
       <main className="wrap">

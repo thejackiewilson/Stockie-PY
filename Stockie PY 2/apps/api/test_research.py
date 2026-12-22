@@ -1,6 +1,25 @@
-from unittest import TestCase
+from unittest import TestCase, IsolatedAsyncioTestCase
+from unittest.mock import AsyncMock, patch
 
 import research
+
+
+class SecProfileTests(IsolatedAsyncioTestCase):
+    async def test_sp500_growth_uses_sec_and_does_not_substitute_yahoo(self):
+        async def uncached(key, ttl, load):
+            return await load()
+
+        with (
+            patch.object(research, "cached", side_effect=uncached),
+            patch.object(research.earnings, "quote_info", AsyncMock(return_value={"revenueGrowth": 0.99})),
+            patch.object(research, "history", AsyncMock(return_value=None)),
+            patch.object(research.earnings, "ratings", AsyncMock(return_value=None)),
+            patch.object(research.earnings, "provider_call", AsyncMock(return_value=None)),
+            patch.object(research.sec_revenue, "growth", AsyncMock(side_effect=[12.5, None])) as sec,
+        ):
+            self.assertEqual((await research.profile("AAPL", cik="320193")).growth, 12.5)
+            self.assertIsNone((await research.profile("AAPL", cik="320193")).growth)
+            self.assertEqual(sec.await_count, 2)
 
 
 class ScoreTests(TestCase):
@@ -56,3 +75,4 @@ class MarketTests(TestCase):
                 "EX", {"currency": "USD", "name": "Example", "rows": rows[-3:]}
             ).month
         )
+

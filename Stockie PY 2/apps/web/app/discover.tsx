@@ -248,6 +248,37 @@ export function matches(p: Profile, f: Filters) {
   );
 }
 
+function TradingViewScreener() {
+  const [open, setOpen] = useState(false);
+  const container = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = container.current;
+    if (!open || !node) return;
+    const holder = document.createElement("div");
+    holder.className = "tradingview-widget-container__widget";
+    holder.style.height = "100%";
+    const script = document.createElement("script");
+    script.src = "https://s3.tradingview.com/external-embedding/embed-widget-screener.js";
+    script.async = true;
+    script.textContent = JSON.stringify({
+      width: "100%", height: "100%", defaultColumn: "overview",
+      defaultScreen: "most_capitalized", showToolbar: true,
+      locale: "en", market: "us", colorTheme: "light",
+    });
+    node.append(holder, script);
+    return () => { node.replaceChildren(); };
+  }, [open]);
+  return (
+    <details className="card tradingScreener" onToggle={(event) => setOpen(event.currentTarget.open)}>
+      <summary>Explore more stocks with TradingView</summary>
+      <p>TradingView is a separate screener. Use its column setup to add Upcoming Earnings Date.
+        Its data and filters do not sync with your Stockie watchlist or score.</p>
+      {open && <div ref={container} className="tradingview-widget-container tradingScreenerWidget" />}
+      <p><a href="https://www.tradingview.com/screener/" target="_blank" rel="noopener noreferrer">Stock Screener by TradingView</a></p>
+    </details>
+  );
+}
+
 export function Screener({ symbols, open, toggle, go }: Desk) {
   const [scope, setScope] = useState("S&P 500"),
     [filter, setFilter] = useState<Filters>(() =>
@@ -361,6 +392,7 @@ export function Screener({ symbols, open, toggle, go }: Desk) {
           ))}
         </div>
       </div>
+      <TradingViewScreener />
       <div className="screenLayout">
         <aside className="card filterBox">
           <div className="spread">
@@ -540,7 +572,8 @@ export function Screener({ symbols, open, toggle, go }: Desk) {
           )}
           <p>
             Select a score for its inputs and coverage. Growth is quarterly
-            revenue growth year over year. Upcoming dates use month-day format.
+            revenue growth year over year. S&amp;P 500 revenue growth comes from
+            SEC filings; other watchlist stocks may use Yahoo Finance. Upcoming dates use month-day format.
             ~ indicates an estimate.
           </p>
         </section>

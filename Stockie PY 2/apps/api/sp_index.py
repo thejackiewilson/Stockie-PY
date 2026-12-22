@@ -164,7 +164,7 @@ class Index:
                 try:
                     # Both computations share the same cached price history.
                     profile, market = await asyncio.gather(
-                        research.profile(m.symbol),
+                        research.profile(m.symbol, cik=m.issuer),
                         research.market(m.symbol),
                         return_exceptions=True,
                     )
@@ -266,3 +266,4 @@ if __name__ == "__main__":
         await task
 
     asyncio.run(warm())
+

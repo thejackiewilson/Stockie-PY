@@ -69,6 +69,10 @@
   gap: 18px;
   align-items: start;
 }
+.tradingScreener { padding: 16px 20px; margin-bottom: 18px; }
+.tradingScreener summary { cursor: pointer; font-weight: 600; }
+.tradingScreener p { margin: 12px 0; font-size: 13px; color: var(--dim); }
+.tradingScreenerWidget { height: 550px; width: 100%; }
 .filterBox,
 .screenList,
 .dashboardScore,
@@ -487,3 +491,4 @@
     display: none;
   }
 }
+

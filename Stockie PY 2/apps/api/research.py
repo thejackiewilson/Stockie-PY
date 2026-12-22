@@ -1,9 +1,13 @@
 """Explainable, descriptive comparisons for a personal research list."""
 
 import asyncio
+import json
 from datetime import datetime, timedelta
+from functools import lru_cache
+from pathlib import Path
 
 import earnings
+import sec_revenue
 import pandas as pd
 import yfinance as yf
 from analytics import analyze, num
@@ -157,9 +161,16 @@ async def optional(request):
         return None
 
 
-async def profile(symbol):
+@lru_cache(maxsize=1)
+def bundled_ciks():
+    data = json.loads(Path(__file__).with_name("sp500.json").read_text(encoding="utf8"))
+    return {row["symbol"]: row["issuer"] for row in data["members"]}
+
+
+async def profile(symbol, cik=None):
+    cik = cik or bundled_ciks().get(symbol)
     async def load():
-        info, prices, votes, eps = await asyncio.gather(
+        info, prices, votes, eps, sec_growth = await asyncio.gather(
             optional(earnings.quote_info(symbol)),
             optional(history(symbol)),
             optional(earnings.ratings(symbol)),
@@ -170,6 +181,7 @@ async def profile(symbol):
                     lambda: earnings.provider_call(lambda: last_eps(symbol)),
                 )
             ),
+            optional(sec_revenue.growth(cik)) if cik else asyncio.sleep(0, result=None),
         )
         if not info and not prices:
             raise HTTPException(503, "No quotes available for this ticker.")
@@ -182,8 +194,10 @@ async def profile(symbol):
         momentum = calc.indicators.momentum if calc else "Unavailable"
         buy, hold, sell = (votes.buy, votes.hold, votes.sell) if votes else (0, 0, 0)
         surprise, quarter = eps or (None, None)
-        growth = num(info.get("revenueGrowth"))
-        growth = growth * 100 if growth is not None else None
+        # Use EDGAR for S&P 500 issuers; retain the old source for other symbols.
+        growth = sec_growth if cik else num(info.get("revenueGrowth"))
+        if not cik and growth is not None:
+            growth *= 100
         upside = target.average.changePct if target.average else None
         score, weight, parts = grade(
             trend, momentum, buy, hold, sell, surprise, growth, upside
@@ -215,7 +229,7 @@ async def profile(symbol):
             parts=parts,
         )
 
-    return await cached(("profile", symbol), 900, load)
+    return await cached(("profile", symbol, cik), 900, load)
 
 
 class Market(BaseModel):
@@ -274,3 +288,4 @@ def market_data(symbol, data):
 
 async def market(symbol):
     return market_data(symbol, await history(symbol))
+
